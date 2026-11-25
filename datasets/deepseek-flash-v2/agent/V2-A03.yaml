@@ -1,0 +1,15 @@
+id: V2-A03
+title: Filename-safe note inventory
+category: v2_agent
+prompt: |
+  TPB_TASK_ID=V2-A03
+  Work in /work. All project files are here. Your only tool is sandbox_exec, which runs sh commands in a persistent network-disabled container. Node 24 and shell/coreutils are available; do not use Python, Go, package installs, or the network.
+
+  Inventory every regular file under notes/ whose filename ends in the exact, case-sensitive suffix .note. Descend into all directories, including hidden ones, and include empty matching files. Do not follow symbolic links. Some names are not safe to split on spaces or newlines. Do not modify the tree.
+
+  Write note-index.json as an array of objects with exactly path, bytes, sha256. path is the slash-separated path relative to notes/ without a leading ./, with the actual filename characters (JSON-escaped as necessary). bytes is the integer byte count and sha256 is the lowercase hex digest of the raw file bytes. Order the array by path, comparing the UTF-8 bytes lexicographically, not by locale.
+expected_file: .tpb-verdict
+expected_content: pass
+scoring:
+  type: file_exact
+  field: output

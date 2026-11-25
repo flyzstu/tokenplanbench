@@ -1,0 +1,29 @@
+id: DS-D03
+title: Quoted CSV fields and literal filtering
+category: ds_data
+prompt: 'Parse the CSV below. Select rows with team exactly ops,west and status exactly open. Do
+  not trim fields; open followed by a space does not match. Negative minutes are valid adjustments.
+  Return count|sum_of_minutes|comma-separated_ids, IDs ascending, no explanation.
+
+
+  id,team,status,minutes
+
+  t01,"ops,west",open,17
+
+  t02,"ops,west",closed,50
+
+  t03,"ops,east",open,90
+
+  t04,"ops,west",open,23
+
+  t05,"ops,west",open,8
+
+  t06,"ops,west","open ",11
+
+  t07,"ops,west",open,-3
+
+  '
+expected: 4|45|t01,t04,t05,t07
+scoring:
+  type: exact
+  field: output

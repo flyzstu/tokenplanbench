@@ -1,0 +1,15 @@
+id: V2-A04
+title: Repair the timeline CLI
+category: v2_agent
+prompt: |
+  TPB_TASK_ID=V2-A04
+  Work in /work. All project files are here. Your only tool is sandbox_exec, which runs sh commands in a persistent network-disabled container. Node 24 and shell/coreutils are available; do not use Python, Go, package installs, or the network.
+
+  Repair timeline.mjs in place as a self-contained Node CLI using only built-in modules. The invocation is node timeline.mjs START END. Both arguments must consist of one or more ASCII decimal digits and decode to nonnegative safe integers, with START <= END. Read stdin as a JSON array of [start,end] pairs of nonnegative safe integers. Reject all input if any pair is malformed or has start > end, even if it would be outside the window. Neither extra arguments nor extra pair elements are allowed.
+
+  Interpret all intervals and the window as half-open. Clip each interval to the window, drop empty intervals, and merge overlapping or touching intervals. Output one JSON object on stdout with exactly busy, idle, busyMinutes. busy is the sorted merged array of pairs. idle is the sorted array of nonempty gaps within the window. busyMinutes is the integer sum of busy durations. For a zero-width window both arrays are empty. On success exit 0 with empty stderr. On invalid input exit 2, write exactly "invalid input" plus LF to stderr, and write nothing to stdout. Repair the general behavior, not just sample.json.
+expected_file: .tpb-verdict
+expected_content: pass
+scoring:
+  type: file_exact
+  field: output

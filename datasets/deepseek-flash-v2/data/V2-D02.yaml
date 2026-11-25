@@ -1,0 +1,31 @@
+id: V2-D02
+title: Per-stream threshold in a trailing time window
+category: v2_data
+prompt: |-
+  Rows are [event_id,stream,minute]. All rows are separate events, including multiple events in a stream at the same minute. For every stream independently, at each of that stream's event minutes t, count that stream's rows with minute in (t-10,t], using all rows at t regardless of file order. Find the earliest event minute where the count is at least four.
+
+  Return only a JSON object with one key per stream. Its value is [earliest_minute, count_at_that_minute], both integers, or null if the stream never meets the threshold.
+
+  ```json
+  [
+    ["z","B",18],
+    ["a","A",0],
+    ["b","A",4],
+    ["c","A",9],
+    ["d","A",10],
+    ["e","A",10],
+    ["f","A",20],
+    ["g","B",8],
+    ["h","B",12],
+    ["i","B",18],
+    ["j","B",19],
+    ["k","C",1],
+    ["l","C",11],
+    ["m","C",12],
+    ["n","B",18]
+  ]
+  ```
+expected: '{"A":[10,4],"B":[18,4],"C":null}'
+scoring:
+  type: json_equal
+  field: output

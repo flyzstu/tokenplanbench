@@ -1,0 +1,15 @@
+id: V2-D03
+title: Atomic transfer batches and committed replay IDs
+category: v2_data
+prompt: |-
+  Process transactions in listed order. Each is [transaction_id, transfers] and each transfer is [source,destination,amount] for accounts in balances. Apply transfers in order to a working copy, so funds received earlier in a transaction are available later in it. If any source lacks funds at its transfer, reject all changes in that transaction, stop its processing, and leave its ID eligible for retry. If the ID already committed, ignore the transaction regardless of its transfers.
+
+  Return only a JSON object with exactly two keys: balances (final integer balances by account) and outcomes (one string per input transaction, in order, using "committed", "rejected", or "duplicate").
+
+  ```json
+  {"balances":{"a":10,"b":2,"c":0},"transactions":[["T1",[["a","b",7],["b","c",5]]],["T2",[["c","a",4],["a","b",9]]],["T3",[["b","a",1]]],["T2",[["c","a",3],["a","b",5]]],["T4",[["a","c",1]]],["T5",[["b","c",9]]],["T5",[["b","a",2]]],["T1",[["a","c",1]]]]}
+  ```
+expected: '{"balances":{"a":3,"b":6,"c":3},"outcomes":["committed","rejected","committed","committed","committed","rejected","committed","duplicate"]}'
+scoring:
+  type: json_equal
+  field: output

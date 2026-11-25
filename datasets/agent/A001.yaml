@@ -1,0 +1,12 @@
+id: A001
+title: Repository inspection
+category: agent
+prompt: |
+  In the assigned workspace, create a file named answer.txt containing exactly:
+  tokenplanbench-agent-ok
+  Do not modify any other files.
+expected_file: answer.txt
+expected_content: tokenplanbench-agent-ok
+scoring:
+  type: file_exact
+  field: workspace

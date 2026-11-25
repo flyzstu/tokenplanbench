@@ -1,0 +1,26 @@
+# Run from the repository root with --data datasets/deepseek-flash-v2.
+# Both routes request max; provider-side budgets are not assumed equal.
+experiment_id: ds-flash-v2-max-reasoning-smoke
+experiment_name: DeepSeek Flash v2 max reasoning-smoke
+description: Self-contained reasoning with tools disabled.
+plans:
+  - id: commandcode
+    name: CommandCode DeepSeek V4.1 Flash
+    command: ./scripts/omp-compare-max.sh
+    model: commandcode/deepseek/deepseek-v4.1-flash
+  - id: nanorouter
+    name: NanoRouter DeepSeek V4.1 Flash 1017
+    command: ./scripts/omp-compare-max.sh
+    model: nanorouter/deepseek-v4-1-flash-1017
+provider: omp-agent
+timeout: 180s
+concurrency: 1
+repetitions: 1
+execution_order: A_then_B
+cooldown: 2s
+workspace_root: .tpb/deepseek-flash-v2/workspaces
+raw_dir: .tpb/deepseek-flash-v2/raw
+storage_path: .tpb/deepseek-flash-v2/runs.sqlite
+allow_host_execution: false
+task_selection:
+  task_ids: ["V2-R01","V2-C01","V2-D01","V2-I01"]

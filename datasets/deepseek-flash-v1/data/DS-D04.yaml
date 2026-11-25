@@ -1,0 +1,14 @@
+id: DS-D04
+title: Null versus falsy fallback semantics
+category: ds_data
+prompt: 'For each object, use value if it is present and not JSON null; otherwise use fallback. Preserve
+  0, false and the empty string, and preserve input order. Output only a compact JSON array, without
+  spaces or code fences.
+
+  [{"id":"a","value":0,"fallback":9},{"id":"b","value":null,"fallback":7},{"id":"c","fallback":5},{"id":"d","value":false,"fallback":4},{"id":"e","value":"","fallback":3}]
+
+  '
+expected: '[0,7,5,false,""]'
+scoring:
+  type: exact
+  field: output

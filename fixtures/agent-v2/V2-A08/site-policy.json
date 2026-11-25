@@ -1,0 +1,7 @@
+{
+  "region": "east",
+  "trafficClass": "bulk",
+  "archivePath": "/srv/relay/east/archive",
+  "idempotent": false,
+  "batching": true
+}

@@ -1,0 +1,15 @@
+id: V2-D06
+title: Match timestamped readings to effective rates
+category: v2_data
+prompt: |-
+  Rates are [meter,start,end,cents_per_unit]; readings are [id,meter,time,units]. A reading matches a rate with the same meter if start <= time < end. If more than one rate matches, choose the one with the latest start; break equal starts in favor of the rate later in the rates array. For each matched reading, add units × cents_per_unit to its meter's total. Do not charge unmatched readings.
+
+  Return only a JSON object with exactly two keys: totals (object from meter to total integer cents for meters with matches) and unmatched (array of unmatched reading IDs, in readings order).
+
+  ```json
+  {"rates":[["x",0,20,2],["x",5,10,4],["x",5,14,6],["x",14,18,3],["y",3,8,7],["y",8,12,4]],"readings":[["a","x",4,3],["b","x",5,2],["c","x",10,1],["d","x",14,4],["e","x",18,2],["f","y",3,1],["g","y",8,3],["h","y",12,5],["i","z",5,8],["j","x",20,1]]}
+  ```
+expected: '{"totals":{"x":42,"y":19},"unmatched":["h","i","j"]}'
+scoring:
+  type: json_equal
+  field: output

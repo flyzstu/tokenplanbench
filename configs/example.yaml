@@ -1,0 +1,37 @@
+experiment_id: exp-omp-example
+experiment_name: OMP Agent baseline comparison
+description: Compare two OMP plans against the same deterministic tasks.
+plans:
+  - id: A
+    name: Plan A
+    command: omp
+    model: ""
+    environment: {}
+  - id: B
+    name: Plan B
+    command: omp
+    model: ""
+    environment: {}
+provider: omp-agent
+model: ""
+model_version: ""
+parameters:
+  temperature: null
+  top_p: null
+  max_output_tokens: null
+  reasoning_effort: ""
+timeout: 5m
+concurrency: 1
+repetitions: 1
+execution_order: A_then_B
+cooldown: 0s
+budget_limit: 0
+workspace_root: .tpb/workspaces
+output_dir: .tpb/runs
+raw_dir: .tpb/raw
+storage_path: .tpb/tokenplanbench.sqlite
+allow_host_execution: false
+
+task_selection:
+  categories: [reasoning, coding, agent]
+  task_ids: []

@@ -1,0 +1,25 @@
+id: V2-C01
+title: Array holes and mutation during JavaScript map
+category: v2_code
+prompt: |-
+  Under standard JavaScript semantics, return only the JSON array printed by this program, without code fences or explanation.
+
+  ```js
+  const a = [2, , 4, 6];
+  const visited = [];
+  const mapped = a.map((x, i) => {
+    visited.push(i);
+    if (i === 0) {
+      a[1] = 3;
+      delete a[2];
+      a.push(8);
+    }
+    if (i === 3) a[2] = 9;
+    return x + i;
+  });
+  console.log(JSON.stringify([visited, mapped, a, Object.keys(mapped)]));
+  ```
+expected: '[[0,1,3],[2,4,null,9],[2,3,9,6,8],["0","1","3"]]'
+scoring:
+  type: json_equal
+  field: output

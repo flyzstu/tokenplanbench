@@ -1,0 +1,37 @@
+id: DS-D01
+title: Latest-version order reconciliation
+category: ds_data
+prompt: 'Rows are order_id,customer,revision,status,amount_cents. Keep only the highest revision
+  per order (on a revision tie, use the later input row). Discard an order if its kept status is
+  cancelled. Sum kept amounts per customer. Sort by total descending, then customer name ascending.
+  Return customer:total joined by | with no spaces or explanation.
+
+  o1,alice,1,paid,1200
+
+  o2,bob,1,paid,900
+
+  o1,alice,2,paid,1500
+
+  o3,alice,1,paid,400
+
+  o2,bob,2,cancelled,900
+
+  o4,carol,1,paid,1900
+
+  o3,alice,2,cancelled,400
+
+  o5,bob,1,paid,1000
+
+  o6,carol,1,paid,600
+
+  o5,bob,2,paid,2000
+
+  o7,alice,1,paid,1000
+
+  o4,carol,2,paid,1700
+
+  '
+expected: alice:2500|carol:2300|bob:2000
+scoring:
+  type: exact
+  field: output

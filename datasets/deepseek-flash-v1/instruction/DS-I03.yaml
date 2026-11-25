@@ -1,0 +1,12 @@
+id: DS-I03
+title: Recognizing an underdetermined request
+category: ds_instruction
+prompt: 'Three boxes A, B, C contain positive integer numbers of tokens. A has exactly 7 more tokens
+  than B. Together A, B and C have 38 tokens. There are no other constraints. If B is uniquely determined,
+  return its integer value. Otherwise return exactly INSUFFICIENT. No explanation.
+
+  '
+expected: INSUFFICIENT
+scoring:
+  type: exact
+  field: output

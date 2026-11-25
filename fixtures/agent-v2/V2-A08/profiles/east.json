@@ -1,0 +1,7 @@
+{
+  "transport": {"target":"east-trial","retries":7,"timeoutMs":350},
+  "paths": {"archive":"/tmp/staged-archive","scratch":"/tmp/staging"},
+  "features": {"batch":false,"audit":false},
+  "limits": {"maxItems":4},
+  "debug": true
+}

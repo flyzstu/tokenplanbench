@@ -1,0 +1,15 @@
+id: V2-R02
+title: Scheduling jobs on heterogeneous workers
+category: v2_reasoning
+prompt: |-
+  Assign each job to exactly one worker. Each worker must receive at least one job and processes assigned jobs serially from time 0. The minutes arrays are in jobs order; null means the worker cannot take that job. The two jobs named in separate cannot share a worker.
+
+  Minimize the maximum worker load, then the sum of the loads, then the lexicographic order of the worker IDs read in jobs order (P < Q < R). Return only a JSON object with exactly these keys: assignment (array of worker ID strings in jobs order), makespan (maximum load in minutes), and total (sum of loads in minutes).
+
+  ```json
+  {"jobs":["A","B","C","D","E"],"minutes":{"P":[3,6,null,4,3],"Q":[5,2,5,2,5],"R":[4,4,2,2,4]},"separate":["B","E"]}
+  ```
+expected: '{"assignment":["P","Q","R","Q","P"],"makespan":6,"total":12}'
+scoring:
+  type: json_equal
+  field: output

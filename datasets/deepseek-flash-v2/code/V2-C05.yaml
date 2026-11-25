@@ -1,0 +1,23 @@
+id: V2-C05
+title: JavaScript Promise reactions share a FIFO microtask queue
+category: v2_code
+prompt: |-
+  Assume the environment runs Promise reactions and queueMicrotask callbacks in the same FIFO microtask queue, after synchronous execution. No unrelated callbacks run. Return only the JSON array passed as text to console.log, without code fences or explanation.
+
+  ```js
+  const steps = ["start"];
+  Promise.resolve().then(() => {
+    steps.push("A");
+    queueMicrotask(() => steps.push("C"));
+  }).then(() => steps.push("D"));
+  queueMicrotask(() => {
+    steps.push("B");
+    Promise.resolve().then(() => steps.push("E"));
+    queueMicrotask(() => queueMicrotask(() => console.log(JSON.stringify(steps))));
+  });
+  steps.push("sync");
+  ```
+expected: '["start","sync","A","B","C","D","E"]'
+scoring:
+  type: json_equal
+  field: output

@@ -1,0 +1,21 @@
+id: DS-D02
+title: UTC half-open interval union across midnight
+category: ds_data
+prompt: 'Find total unique occupied minutes across these UTC half-open intervals [start,end); overlaps
+  count once:
+
+  2026-01-01T22:40Z to 2026-01-02T00:20Z
+
+  2026-01-01T23:50Z to 2026-01-02T01:10Z
+
+  2026-01-02T01:05Z to 2026-01-02T02:00Z
+
+  2026-01-02T04:10Z to 2026-01-02T04:30Z
+
+  Return only the integer number of minutes.
+
+  '
+expected: '220'
+scoring:
+  type: exact
+  field: output

@@ -1,0 +1,15 @@
+id: V2-R03
+title: FIFO dispatch with simultaneous completions
+category: v2_reasoning
+prompt: |-
+  Two servers A and B start idle. Each job is [ID, arrival_time, duration]. At each time, first record all finishes at that time (server A before server B), then add arrivals to the back of the existing FIFO queue (ascending ID for simultaneous arrivals), then assign jobs from the front to idle servers (A before B). A job starting at t finishes at t + duration. Run until all jobs finish.
+
+  Return only a JSON object with exactly two keys: starts (object mapping each job ID to its integer start time) and finished (array of job IDs in finish-record order).
+
+  ```json
+  [["K",0,4],["J",0,2],["L",1,3],["M",2,2],["N",4,1],["O",4,1],["P",6,2]]
+  ```
+expected: '{"starts":{"J":0,"K":0,"L":2,"M":4,"N":5,"O":6,"P":6},"finished":["J","K","L","N","M","O","P"]}'
+scoring:
+  type: json_equal
+  field: output

@@ -1,0 +1,11 @@
+id: DS-C02
+title: Python lazy iteration over mutated list
+category: ds_code
+prompt: "For Python 3, what exact stdout does this program produce? Ignore the final newline. Return\
+  \ stdout only.\n\n```python\ndef stream(xs):\n    for x in xs:\n        yield x * 2\n\nvalues =\
+  \ [1, 2, 3]\ng = stream(values)\nfirst = next(g)\nvalues[1] = 5\nvalues.append(4)\nrest = list(g)\n\
+  print(first, rest, values, sep=\"|\")\n```\n"
+expected: 2|[10, 6, 8]|[1, 5, 3, 4]
+scoring:
+  type: exact
+  field: output

@@ -1,0 +1,38 @@
+id: V2-C02
+title: Go deferred arguments and a named return
+category: v2_code
+prompt: |-
+  For Go 1.22 or newer, return only the exact stdout text. Do not add quotes, code fences, or explanation.
+
+  ```go
+  package main
+
+  import "fmt"
+
+  func work(p *int) (n int) {
+      n = *p
+      defer fmt.Printf("A%d|", n)
+      defer func(q *int) {
+          n += *q
+          fmt.Printf("B%d|", n)
+      }(p)
+      defer func() {
+          *p += 2
+          fmt.Printf("C%d|", *p)
+      }()
+      tmp := 7
+      p = &tmp
+      defer func() { *p *= 2 }()
+      return n + *p
+  }
+
+  func main() {
+      x := 3
+      y := work(&x)
+      fmt.Printf("%d,%d", x, y)
+  }
+  ```
+expected: 'C16|B13|A3|3,13'
+scoring:
+  type: exact
+  field: output

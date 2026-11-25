@@ -1,0 +1,17 @@
+id: C001
+title: Go error handling review
+category: coding
+prompt: |
+  Review this Go snippet and list the two correctness bugs, one per line:
+  func readFile(path string) ([]byte, error) {
+      f, _ := os.Open(path)
+      defer f.Close()
+      return io.ReadAll(f)
+  }
+  Focus on ignored errors and resource safety.
+expected_contains:
+  - os.Open error
+  - nil file
+scoring:
+  type: contains_all
+  field: output

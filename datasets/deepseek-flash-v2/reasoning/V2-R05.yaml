@@ -1,0 +1,13 @@
+id: V2-R05
+title: Counting constrained hands from duplicate values
+category: v2_reasoning
+prompt: |-
+  There is one distinct card per entry in values; cards in different positions are distinct even if their values match. How many unordered hands contain exactly hand_size cards, exactly odd_cards cards whose values are odd, and a sum of values equal to total? A card can only be used once in a hand. Return only the count in decimal digits (not quoted).
+
+  ```json
+  {"values":[1,1,2,2,3,4,5],"hand_size":4,"odd_cards":2,"total":10}
+  ```
+expected: '6'
+scoring:
+  type: exact
+  field: output

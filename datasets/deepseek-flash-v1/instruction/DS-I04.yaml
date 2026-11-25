@@ -1,0 +1,15 @@
+id: DS-I04
+title: Sequential ASCII transformation and formatting
+category: ds_instruction
+prompt: 'Input: ab12-CD34_ef5
+
+  Remove hyphens and underscores. Extract all digits in original order, then reverse that digit sequence.
+  Separately extract the letters preserving their original order and case, then rotate that letter
+  sequence left by exactly two positions. Output reversed_digits:rotated_letters, without spaces,
+  quotes, code fences or explanation.
+
+  '
+expected: 54321:CDefab
+scoring:
+  type: exact
+  field: output

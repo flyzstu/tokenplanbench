@@ -1,0 +1,11 @@
+id: R001
+title: Constraint ordering
+category: reasoning
+prompt: |
+  Given four services A, B, C, and D, deploy them in four distinct waves.
+  A must be earlier than C. B must be immediately after D. C cannot be wave 1.
+  Which deployment order is valid? Return only the four-letter order.
+expected: DACB
+scoring:
+  type: exact
+  field: output

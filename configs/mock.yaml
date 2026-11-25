@@ -1,0 +1,22 @@
+experiment_id: exp-mock
+experiment_name: Mock integration
+plans:
+  - id: A
+    name: Mock A
+    command: ./testdata/mock-omp.sh
+  - id: B
+    name: Mock B
+    command: ./testdata/mock-omp.sh
+provider: omp-agent
+execution_order: A_then_B
+timeout: 30s
+concurrency: 1
+repetitions: 1
+cooldown: 0s
+workspace_root: .tpb/mock/workspaces
+output_dir: reports
+raw_dir: .tpb/mock/raw
+storage_path: .tpb/mock/runs.sqlite
+allow_host_execution: false
+task_selection:
+  categories: [reasoning, coding, agent]

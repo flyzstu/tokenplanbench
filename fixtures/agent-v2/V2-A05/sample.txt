@@ -1,0 +1,1 @@
+mode=bulk|label=North\|South|formula=a\=b|dir=unit\\4|mode=slow

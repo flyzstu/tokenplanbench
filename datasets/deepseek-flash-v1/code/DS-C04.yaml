@@ -1,0 +1,13 @@
+id: DS-C04
+title: SQL left join with null aggregate counts
+category: ds_code
+prompt: "Evaluate this SQLite query. Format each row as team:count:sum:rows with semicolons between\
+  \ rows, in query order. No spaces, header or explanation.\n\n```sql\nWITH users(id, team) AS (\n\
+  \  VALUES (1,'red'),(2,'red'),(3,'blue'),(4,'green')\n), events(user_id, status, value) AS (\n\
+  \  VALUES (1,'ok',5),(1,'failed',7),(2,'ok',NULL),\n         (2,'ok',3),(3,'failed',11)\n)\nSELECT\
+  \ u.team, COUNT(e.value), COALESCE(SUM(e.value),0), COUNT(*)\nFROM users u LEFT JOIN events e\n\
+  \  ON u.id=e.user_id AND e.status='ok'\nGROUP BY u.team ORDER BY u.team;\n```\n"
+expected: blue:0:0:1;green:0:0:1;red:2:8:3
+scoring:
+  type: exact
+  field: output

@@ -1,0 +1,15 @@
+id: V2-D05
+title: Apportion integer cents by largest remainder
+category: v2_data
+prompt: |-
+  Allocate the total_cents among recipients in proportion to their weights. First give each recipient the floor of its exact fractional share: total_cents × weight / sum of all weights. Then give one additional cent to each of the recipients with the largest fractional remainders, in descending remainder order with ties broken by ascending alphabetical recipient name, until no cents remain.
+
+  Return only a JSON object mapping every recipient name to its final integer allocation, including recipients with zero.
+
+  ```json
+  {"total_cents":17,"weights":[["Delta",3],["Arc",5],["Cove",3],["Birch",5],["Elm",0]]}
+  ```
+expected: '{"Arc":6,"Birch":5,"Cove":3,"Delta":3,"Elm":0}'
+scoring:
+  type: json_equal
+  field: output

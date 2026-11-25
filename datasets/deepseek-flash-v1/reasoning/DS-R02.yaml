@@ -1,0 +1,12 @@
+id: DS-R02
+title: Constrained binary-string count
+category: ds_reasoning
+prompt: 'How many binary strings of length 8 have exactly four 1s, contain neither 000 nor 111 as
+  a substring, and have different first and last bits? Leading zeros are allowed. Return only the
+  base-10 integer.
+
+  '
+expected: '22'
+scoring:
+  type: exact
+  field: output

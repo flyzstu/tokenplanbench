@@ -1,0 +1,28 @@
+id: V2-D01
+title: Deduplicate revisions before filtering by UTC time
+category: v2_data
+prompt: |-
+  Rows are [id,region,timestamp,state,cents], in file order. For each id, keep only the row with the latest instant, comparing timestamps in UTC; equal instants are resolved in favor of the row later in the file. Only then keep rows with state exactly "open" and UTC time in [2026-05-01T08:00:00Z, 2026-05-01T08:10:00Z). Sum cents by region over the kept rows.
+
+  Return only a JSON array of [region, total_cents] pairs sorted by region in ascending alphabetical order. Omit regions with no kept rows.
+
+  ```json
+  [
+    ["a","east","2026-05-01T10:00:00+02:00","open",11],
+    ["b","west","2026-05-01T08:05:00Z","open",30],
+    ["a","west","2026-05-01T08:00:00Z","open",12],
+    ["c","east","2026-05-01T08:02:00Z","open",17],
+    ["b","east","2026-05-01T09:05:00+01:00","void",30],
+    ["d","west","2026-05-01T08:00:00Z","open",9],
+    ["c","east","2026-05-01T09:01:59+01:00","void",17],
+    ["e","east","2026-05-01T08:10:00Z","open",23],
+    ["f","east","2026-05-01T08:09:59Z","open",14],
+    ["a","east","2026-05-01T07:59:59Z","open",100],
+    ["g","north","2026-05-01T08:03:00Z","void",80],
+    ["h","west","2026-05-01T07:59:59Z","open",6]
+  ]
+  ```
+expected: '[["east",31],["west",21]]'
+scoring:
+  type: json_equal
+  field: output

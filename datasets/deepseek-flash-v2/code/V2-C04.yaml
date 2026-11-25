@@ -1,0 +1,41 @@
+id: V2-C04
+title: Python yield from return values and close
+category: v2_code
+prompt: |-
+  For Python 3, return only the JSON array printed by this program, without code fences or explanation.
+
+  ```python
+  import json
+
+  log = []
+
+  def inner():
+      try:
+          n = yield 2
+          yield n + 1
+          return n * 2
+      finally:
+          log.append("inner-final")
+
+  def outer():
+      try:
+          result = yield from inner()
+          log.append(result)
+          yield result + 3
+      finally:
+          log.append("outer-final")
+
+  a = outer()
+  log.append(next(a))
+  log.append(a.send(5))
+  log.append(next(a))
+  a.close()
+  b = outer()
+  log.append(next(b))
+  b.close()
+  print(json.dumps(log))
+  ```
+expected: '[2,6,"inner-final",10,13,"outer-final",2,"inner-final","outer-final"]'
+scoring:
+  type: json_equal
+  field: output

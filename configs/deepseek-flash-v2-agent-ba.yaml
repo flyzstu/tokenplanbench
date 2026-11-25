@@ -1,0 +1,26 @@
+# Run from the repository root with --data datasets/deepseek-flash-v2.
+# Both routes request max; provider-side budgets are not assumed equal.
+experiment_id: ds-flash-v2-max-agent-ba
+experiment_name: DeepSeek Flash v2 max agent-ba
+description: Offline sandbox command execution with independent grading.
+plans:
+  - id: commandcode
+    name: CommandCode DeepSeek V4.1 Flash
+    command: ./scripts/omp-agent-max.mjs
+    model: commandcode/deepseek/deepseek-v4.1-flash
+  - id: nanorouter
+    name: NanoRouter DeepSeek V4.1 Flash 1017
+    command: ./scripts/omp-agent-max.mjs
+    model: nanorouter/deepseek-v4-1-flash-1017
+provider: omp-agent
+timeout: 300s
+concurrency: 1
+repetitions: 2
+execution_order: B_then_A
+cooldown: 2s
+workspace_root: .tpb/deepseek-flash-v2/workspaces
+raw_dir: .tpb/deepseek-flash-v2/raw
+storage_path: .tpb/deepseek-flash-v2/runs.sqlite
+allow_host_execution: false
+task_selection:
+  task_ids: ["V2-A01","V2-A02","V2-A03","V2-A04","V2-A05","V2-A06","V2-A07","V2-A08"]

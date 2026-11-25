@@ -1,0 +1,18 @@
+load_id,sequence,status,note
+L-10,002,held,"awaiting ID, call first"
+L-03,010,held,"blocked
+rear entrance"
+L-25,20,released,departed
+L-25,9,held,old scan arrived late
+L-12,10,held,awaiting inspection
+L-12,10,released,cleared by inspection
+L-08,8,held,awaiting signature
+L-19,11,held,weather
+L-08,9,in_transit,departed
+L-02,0004,held,access blocked
+L-07,6,released,departed
+L-07,6,held,returned to cage
+L-10,0003,released,clearance revoked later
+L-10,03,held,second scan at same sequence
+L-99,70,held,unknown load
+L-31,12,held,"at ""D"""

@@ -1,0 +1,15 @@
+id: V2-A01
+title: Settlement retry timeline
+category: v2_agent
+prompt: |
+  TPB_TASK_ID=V2-A01
+  Work in /work. All project files are here. Your only tool is sandbox_exec, which runs sh commands in a persistent network-disabled container. Node 24 and shell/coreutils are available; do not use Python, Go, package installs, or the network.
+
+  Investigate the settlement incident using gateway.jsonl and worker.jsonl. Select gateway rows whose route is /settle and whose accepted_at falls in [2026-03-07T12:00:00.000Z, 2026-03-07T12:01:00.000Z). Join by request_id, without assuming log order. A request is stored if it has a worker row with outcome "stored" at or after its accepted_at; use the earliest such worker timestamp, even if outside the gateway window. A stored request is slow if its elapsed time is at least 500 milliseconds. Selected gateway IDs are unique.
+
+  Write settlement.json with exactly three keys: regions, slow, unresolved. regions is an object keyed by region (only those with selected gateway rows); each value is an object with integer counts accepted, stored, and slow. slow is an array of objects with exactly request_id and elapsed_ms, sorted by request_id in ascending ASCII order. unresolved is an ascending ASCII array of request IDs with no qualifying stored worker row. Preserve both input files.
+expected_file: .tpb-verdict
+expected_content: pass
+scoring:
+  type: file_exact
+  field: output

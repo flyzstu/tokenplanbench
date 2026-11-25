@@ -1,0 +1,29 @@
+# Run from the repository root with --data datasets/deepseek-flash-v1.
+# Model identifiers are user-supplied; verify local OMP registration/auth before live runs.
+# This compares two routes/model aliases, not an isolated token-plan effect.
+experiment_id: ds-flash-v1-ba
+experiment_name: DeepSeek Flash route comparison ba
+description: Self-contained exact-scored tasks, tools disabled, high thinking requested equally.
+plans:
+  - id: commandcode
+    name: CommandCode DeepSeek v4.1 Flash
+    command: ./scripts/omp-compare.sh
+    model: commandcode/deepseek/deepseek-v4.1-flash
+    environment: {}
+  - id: nanorouter
+    name: NanoRouter DeepSeek v4-1 Flash 1017
+    command: ./scripts/omp-compare.sh
+    model: nanorouter/deepseek-v4-1-flash-1017
+    environment: {}
+provider: omp-agent
+timeout: 180s
+concurrency: 1
+repetitions: 3
+execution_order: B_then_A
+cooldown: 2s
+workspace_root: .tpb/deepseek-flash-v1/workspaces
+raw_dir: .tpb/deepseek-flash-v1/raw
+storage_path: .tpb/deepseek-flash-v1/runs.sqlite
+allow_host_execution: false
+task_selection:
+  task_ids: ["DS-R01","DS-R02","DS-R03","DS-R04","DS-C01","DS-C02","DS-C03","DS-C04","DS-D01","DS-D02","DS-D03","DS-D04","DS-I01","DS-I02","DS-I03","DS-I04"]

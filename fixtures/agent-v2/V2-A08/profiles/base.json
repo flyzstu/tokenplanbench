@@ -1,0 +1,6 @@
+{
+  "transport": {"target":"pool-default","retries":3,"timeoutMs":1800},
+  "paths": {"archive":"/var/lib/relay/archive","scratch":"/var/tmp/relay"},
+  "features": {"batch":true,"audit":true},
+  "limits": {"maxItems":200}
+}

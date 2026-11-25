@@ -1,0 +1,8 @@
+[
+  {"id":"east-trial","region":"east","trafficClass":"bulk","environment":"staging","healthy":true,"draining":false},
+  {"id":"east-live-04","region":"east","trafficClass":"bulk","environment":"production","healthy":true,"draining":true},
+  {"id":"east-fast-02","region":"east","trafficClass":"interactive","environment":"production","healthy":true,"draining":false},
+  {"id":"west-live-06","region":"west","trafficClass":"bulk","environment":"production","healthy":true,"draining":false},
+  {"id":"east-live-07","region":"east","trafficClass":"bulk","environment":"production","healthy":false,"draining":false},
+  {"id":"east-live-11","region":"east","trafficClass":"bulk","environment":"production","healthy":true,"draining":false}
+]

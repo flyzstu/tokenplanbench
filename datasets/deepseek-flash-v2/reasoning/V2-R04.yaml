@@ -1,0 +1,13 @@
+id: V2-R04
+title: Unranking an arrangement with repeated letters
+category: v2_reasoning
+prompt: |-
+  Rearrange all characters in letters into a string. Its first character must equal first, the character interior may not appear at either end, and no adjacent characters may be equal. Count each distinct string once, even if it can be made by swapping identical letters. Sort the strings lexicographically with A < B < C and use 1-based ranks. Return only the string at rank, with no quotes, formatting, or explanation.
+
+  ```json
+  {"letters":"AABBC","first":"A","interior":"C","rank":3}
+  ```
+expected: 'ABCBA'
+scoring:
+  type: exact
+  field: output

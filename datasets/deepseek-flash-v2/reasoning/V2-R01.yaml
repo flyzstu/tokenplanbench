@@ -1,0 +1,15 @@
+id: V2-R01
+title: Routing with gates and a deadline
+category: v2_reasoning
+prompt: |-
+  Start at S at time 0 and reach T. Each directed edge is [from,to,travel_time,risk]. On arriving at a vertex before its opening time, wait there until it opens before proceeding. Unlisted vertices open at time 0. Waiting adds no risk, and no other waits are permitted. Reaching T at the deadline is allowed.
+
+  Of the feasible paths, minimize total risk, then arrival time, then the lexicographic order of the vertex sequence (A < B < C < D < S < T). Return only a JSON object with exactly three keys: path (array of vertex strings, including S and T), arrival (integer), and risk (integer).
+
+  ```json
+  {"edges":[["S","A",2,1],["S","B",3,0],["S","C",4,1],["A","C",2,2],["A","D",3,1],["B","A",1,0],["B","D",2,2],["B","C",2,1],["C","D",1,1],["C","T",3,1],["D","T",2,0]],"opens":{"C":5,"D":6},"deadline":8}
+  ```
+expected: '{"path":["S","A","D","T"],"arrival":8,"risk":2}'
+scoring:
+  type: json_equal
+  field: output

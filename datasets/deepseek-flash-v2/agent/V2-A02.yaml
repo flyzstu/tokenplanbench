@@ -1,0 +1,15 @@
+id: V2-A02
+title: Carrier hold export
+category: v2_agent
+prompt: |
+  TPB_TASK_ID=V2-A02
+  Work in /work. All project files are here. Your only tool is sandbox_exec, which runs sh commands in a persistent network-disabled container. Node 24 and shell/coreutils are available; do not use Python, Go, package installs, or the network.
+
+  Reconcile loads.csv and scans.csv. Both are comma-delimited with a header and use standard CSV quoting: doubled double quotes escape a quote inside a quoted field, and quoted fields can contain commas or line breaks. For each known load, keep the scan with the highest numeric sequence; if tied, the later logical record in scans.csv wins. Ignore scans for unknown loads and omit loads with no scan. Export only loads whose winning status is held.
+
+  Write held.csv with the header load_id,depot,recipient,sequence and those four columns in that order. Use the depot and recipient verbatim from loads.csv. Write sequence as a base-10 integer without leading zeros. Sort by depot then load_id in ascending ASCII order. Quote only fields containing comma, quote, CR, or LF, doubling internal quotes. Use LF record endings, including after the last record. Preserve the input files.
+expected_file: .tpb-verdict
+expected_content: pass
+scoring:
+  type: file_exact
+  field: output

@@ -1,0 +1,24 @@
+id: DS-I02
+title: Ordered classification rules without trimming
+category: ds_instruction
+prompt: 'Classify each input using the first matching rule:
+
+  1. Starts with ! -> REJECT.
+
+  2. Contains @ -> MAIL.
+
+  3. Nonempty and contains only ASCII digits 0-9 -> NUM.
+
+  4. Otherwise -> TEXT.
+
+  Do not trim whitespace. Inputs in order are the following JSON array:
+
+  ["!a@b", "007", "x@y", " 12", "", "abc", "!007", "99@x"]
+
+  Output the labels in input order, comma-separated with no spaces and no explanation.
+
+  '
+expected: REJECT,NUM,MAIL,TEXT,TEXT,TEXT,REJECT,MAIL
+scoring:
+  type: exact
+  field: output

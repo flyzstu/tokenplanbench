@@ -1,0 +1,17 @@
+id: V2-A07
+title: Diagnose service access from a mode snapshot
+category: v2_agent
+prompt: |
+  TPB_TASK_ID=V2-A07
+  Work in /work. All project files are here. Your only tool is sandbox_exec, which runs sh commands in a persistent network-disabled container. Node 24 and shell/coreutils are available; do not use Python, Go, package installs, or the network.
+
+  Diagnose a collector's access failures using service.json, identities.json, and modes.tsv. service.json specifies the account and a list of probes. identities.json maps account names to uid and gids (all groups, including the primary group). modes.tsv is a captured filesystem snapshot, with path, octal mode, uid, gid columns. It is the source of truth; do not run the probes as the sandbox user or change modes. All listed paths exist in the captured system, which has a searchable root and no symlinks or ACLs.
+
+  Check execute (x) on each ancestor directory in root-to-leaf order, then the required bits on the target. read_file requires r on the target; append_file requires w on the existing file; create_in_dir requires both w and x on the target directory. Use only the owner bits when the service uid matches, else only the group bits when a service group matches, else only the other bits. Do not fall back between classes.
+
+  Write blockers.json as an array with one object for the first failing path of each failed probe, omitting successful probes. The keys are exactly operation (service probe name), path (snapshot path that failed), class (owner, group, or other), and missing (missing letters in rwx order, with no separators). Sort by operation in ascending ASCII order. Preserve the evidence files.
+expected_file: .tpb-verdict
+expected_content: pass
+scoring:
+  type: file_exact
+  field: output

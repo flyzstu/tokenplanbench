@@ -1,0 +1,14 @@
+{
+  "account": "collector",
+  "probes": [
+    {"name":"load_rules","kind":"read_file","path":"/srv/pipeline/private/rules.json"},
+    {"name":"write_summary","kind":"create_in_dir","path":"/srv/pipeline/summary"},
+    {"name":"load_formats","kind":"read_file","path":"/srv/pipeline/etc/formats.json"},
+    {"name":"read_manifest","kind":"read_file","path":"/srv/pipeline/manifest.json"},
+    {"name":"write_archive","kind":"create_in_dir","path":"/srv/pipeline/archive"},
+    {"name":"append_audit","kind":"append_file","path":"/srv/pipeline/audit.log"},
+    {"name":"read_private_day","kind":"read_file","path":"/srv/pipeline/private/daily/2026-04-08.json"},
+    {"name":"append_live","kind":"append_file","path":"/srv/pipeline/live.log"},
+    {"name":"write_work","kind":"create_in_dir","path":"/srv/pipeline/work"}
+  ]
+}

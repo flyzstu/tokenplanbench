@@ -1,0 +1,12 @@
+id: DS-C03
+title: JavaScript promise and await microtask ordering
+category: ds_code
+prompt: "In Node.js 20+ with no other scheduled work, what exact line is printed? Return only the\
+  \ letters, without explanation.\n\n```javascript\nconst out = [];\nasync function f() {\n  out.push(\"\
+  B\");\n  await null;\n  out.push(\"E\");\n}\nout.push(\"A\");\nPromise.resolve().then(() => {\n\
+  \  out.push(\"C\");\n  queueMicrotask(() => out.push(\"G\"));\n});\nf();\nqueueMicrotask(() =>\
+  \ out.push(\"D\"));\nout.push(\"F\");\nsetTimeout(() => console.log(out.join(\"\")), 0);\n```\n"
+expected: ABFCEDG
+scoring:
+  type: exact
+  field: output

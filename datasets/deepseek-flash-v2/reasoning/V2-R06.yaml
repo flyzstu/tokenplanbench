@@ -1,0 +1,15 @@
+id: V2-R06
+title: Maximum-reward paths with alternating colors
+category: v2_reasoning
+prompt: |-
+  Each row is a directed edge [from,to,color,reward]. Traverse from S to T, with no repeated vertex. Consecutive edges must have different colors. Parallel edges of different colors are distinct choices. A path's reward is the sum of its edge rewards.
+
+  Return only a JSON object with exactly these keys: reward (maximum possible integer reward), count (number of distinct edge sequences attaining that reward), and path (lexicographically smallest vertex sequence among them, as an array of vertex strings including S and T; use A < B < C < D < S < T, with a proper prefix before a longer sequence).
+
+  ```json
+  [["S","A","red",4],["S","B","blue",3],["S","C","red",5],["A","C","blue",2],["A","D","blue",3],["B","C","red",3],["B","D","red",4],["C","D","red",1],["C","T","red",4],["C","T","blue",3],["D","T","red",3],["D","T","blue",3]]
+  ```
+expected: '{"reward":10,"count":4,"path":["S","A","C","D","T"]}'
+scoring:
+  type: json_equal
+  field: output

@@ -1,0 +1,23 @@
+id: DS-R01
+title: Lexicographically first constrained deployment
+category: ds_reasoning
+prompt: 'Deploy services A,B,C,D,E,F exactly once. Constraints:
+
+  - D is before A and before B.
+
+  - E is immediately after B.
+
+  - F is immediately after A.
+
+  - C is immediately after F.
+
+  - E is before C.
+
+  Of all valid orders choose the lexicographically smallest (A < B < C < D < E < F). Return only
+  the six letters, no spaces or explanation.
+
+  '
+expected: DBEAFC
+scoring:
+  type: exact
+  field: output

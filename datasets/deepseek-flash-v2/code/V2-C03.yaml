@@ -1,0 +1,28 @@
+id: V2-C03
+title: Python generator expression captures two different bindings
+category: v2_code
+prompt: |-
+  For Python 3, return only the JSON object printed by this program, without code fences or explanation.
+
+  ```python
+  import json
+
+  rows = [1, 2, 3]
+  alias = rows
+  bias = 10
+  g = (x + bias for x in rows if x % 2)
+  rows = [7, 9]
+  alias[0] = 5
+  first = next(g)
+  alias.append(11)
+  bias = 100
+  second = next(g)
+  alias[3] = 13
+  out = {"first": first, "second": second, "rest": list(g),
+         "rows": rows, "alias": alias}
+  print(json.dumps(out))
+  ```
+expected: '{"first":15,"second":103,"rest":[113],"rows":[7,9],"alias":[5,2,3,13]}'
+scoring:
+  type: json_equal
+  field: output

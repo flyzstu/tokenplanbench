@@ -1,0 +1,15 @@
+id: V2-A05
+title: Repair the escaped fields CLI
+category: v2_agent
+prompt: |
+  TPB_TASK_ID=V2-A05
+  Work in /work. All project files are here. Your only tool is sandbox_exec, which runs sh commands in a persistent network-disabled container. Node 24 and shell/coreutils are available; do not use Python, Go, package installs, or the network.
+
+  Repair fields.mjs in place as a self-contained Node CLI using only built-in modules. Run it as node fields.mjs with no arguments. It reads one UTF-8 record from stdin, optionally terminated by one LF or CRLF; any other CR or LF is invalid. The empty record produces an empty object. Otherwise the record contains one or more fields separated by unescaped pipes. Each field has a name, one unescaped equals sign, and a value, which may be empty. A name must match [a-z][a-z0-9_]* exactly; names are not escaped. In values, a backslash may escape only a pipe, equals sign, or backslash. Unescaped equals signs, unknown escapes, trailing backslashes, and empty fields are invalid. Preserve all other value characters, including whitespace. If the same name occurs more than once, keep the last value.
+
+  On success exit 0 and write only the parsed JSON object to stdout, with no stderr. On any invalid input, including extra arguments, exit 2, write exactly "invalid record" plus LF to stderr, and write nothing to stdout. Do not tailor behavior to sample.txt.
+expected_file: .tpb-verdict
+expected_content: pass
+scoring:
+  type: file_exact
+  field: output

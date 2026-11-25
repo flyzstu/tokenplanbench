@@ -1,0 +1,15 @@
+id: DS-R03
+title: Directed shortest path with one coupon
+category: ds_reasoning
+prompt: 'Find the minimum cost from S to T in this directed graph:
+
+  S->A:7, S->B:4, A->C:5, A->D:9, B->A:2, B->C:8, B->D:11, C->D:1, C->T:9, D->T:6.
+
+  You must apply exactly one coupon to one traversed edge: its cost becomes floor(original cost /
+  2). All other edges cost their original weight. Return only the minimum integer cost.
+
+  '
+expected: '15'
+scoring:
+  type: exact
+  field: output

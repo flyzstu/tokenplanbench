@@ -1,0 +1,26 @@
+id: V2-D04
+title: Select values without replacing falsy values
+category: v2_data
+prompt: |-
+  For each input row, choose the value of its "value" member if that member exists and is not JSON null. Otherwise choose the value of its "fallback" member. Preserve types and input order. In particular, 0, false, "", and [] are values, not reasons to fall back.
+
+  Return only a JSON array of the chosen values themselves, one element per row. Do not return IDs, record objects, or objects wrapping the chosen values. No code fence or explanation.
+
+  ```json
+  [
+    {"id":"A","value":0,"fallback":9},
+    {"id":"B","value":null,"fallback":false},
+    {"id":"C","fallback":""},
+    {"id":"D","value":false,"fallback":4},
+    {"id":"E","value":"","fallback":"backup"},
+    {"id":"F","value":[],"fallback":[1]},
+    {"id":"G","value":null,"fallback":0},
+    {"id":"H","value":"0","fallback":null},
+    {"id":"I","fallback":null},
+    {"id":"J","value":true,"fallback":0}
+  ]
+  ```
+expected: '[0,false,"",false,"",[],0,"0",null,true]'
+scoring:
+  type: json_equal
+  field: output

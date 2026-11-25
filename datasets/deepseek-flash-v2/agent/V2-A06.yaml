@@ -1,0 +1,15 @@
+id: V2-A06
+title: Atomic inventory event replay
+category: v2_agent
+prompt: |
+  TPB_TASK_ID=V2-A06
+  Work in /work. All project files are here. Your only tool is sandbox_exec, which runs sh commands in a persistent network-disabled container. Node 24 and shell/coreutils are available; do not use Python, Go, package installs, or the network.
+
+  Recover inventory from opening.json and the transaction stream events.jsonl, in file order. The opening object maps SKU to balance. Each event has an id and changes (an array of [SKU, signed integer delta] pairs). First appearances claim an ID regardless of whether they apply or are rejected; ignore later appearances and log each as a duplicate. Sum all changes to a SKU within one event before checking balances. A previously unknown SKU has balance zero. Reject the entire event if any resulting balance would be negative; otherwise apply it atomically. Keep opening SKUs and all SKUs touched by applied events, including zero balances. Do not add SKUs touched only by rejected or duplicate events.
+
+  Write recovered.json as an object with exactly balances, applied, rejected, duplicates. balances is the final object mapping SKU to integer balance. The three arrays contain event IDs for their respective outcomes in stream order, with one entry per event (do not deduplicate the duplicates array). Do not modify either input.
+expected_file: .tpb-verdict
+expected_content: pass
+scoring:
+  type: file_exact
+  field: output

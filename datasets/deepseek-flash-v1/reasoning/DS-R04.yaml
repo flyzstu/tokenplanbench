@@ -1,0 +1,14 @@
+id: DS-R04
+title: Grid paths with one diagonal
+category: ds_reasoning
+prompt: 'A grid has coordinates (row,column) with both coordinates from 0 through 4. Start at (0,0),
+  finish at (4,4). Allowed moves are down (r+1,c), right (r,c+1), and diagonal (r+1,c+1). Use exactly
+  one diagonal move. Cells (1,2), (2,2), (3,1) cannot be landed on. A diagonal only checks its destination,
+  not adjacent cells. Never leave the grid. How many distinct move sequences are valid? Return only
+  the integer.
+
+  '
+expected: '18'
+scoring:
+  type: exact
+  field: output

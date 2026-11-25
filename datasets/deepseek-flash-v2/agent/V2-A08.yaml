@@ -1,0 +1,15 @@
+id: V2-A08
+title: Repair a layered production profile
+category: v2_agent
+prompt: |
+  TPB_TASK_ID=V2-A08
+  Work in /work. All project files are here. Your only tool is sandbox_exec, which runs sh commands in a persistent network-disabled container. Node 24 and shell/coreutils are available; do not use Python, Go, package installs, or the network.
+
+  A staging copy overwrote part of the east site's profile. profiles/base.json is the current shared baseline. profiles/east.json is a recursive JSON overlay: object children merge by key, and leaves override baseline values. Use routing.json and site-policy.json to reconstruct the site's intended effective profile. Select the sole routing target whose region and trafficClass match the site policy, with environment production, healthy true, and draining false. Set transport.target to that target's id. For a non-idempotent site, set transport.retries to zero. Set paths.archive to the policy archive path, and features.batch to the policy batching flag. Everything not authorized by these rules must inherit from the baseline, not from the current overlay.
+
+  Replace only profiles/east.json with the minimal overlay: omit baseline-equal leaves, unauthorized fields, and empty objects. Leave profiles/base.json and the evidence files unchanged.
+expected_file: .tpb-verdict
+expected_content: pass
+scoring:
+  type: file_exact
+  field: output

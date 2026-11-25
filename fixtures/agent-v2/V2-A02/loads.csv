@@ -1,0 +1,13 @@
+load_id,depot,recipient,service
+L-25,"Bay, East","Roe, Dana",economy
+L-10,Harbor,"Carter ""CJ"" Jones",priority
+L-03,"Bay, East","Attention: Receiving
+Door 4",priority
+L-12,Harbor," North Desk ",economy
+L-08,Upland,April Lin,priority
+L-19,Harbor,Simon Shea,economy
+L-02,"bay, east","Line One
+Line Two",economy
+L-07,Upland,"",priority
+L-13,Harbor,No Scan,priority
+L-31,"Depot ""D""",Max,priority
