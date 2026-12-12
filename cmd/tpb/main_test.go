@@ -184,3 +184,50 @@ func TestMockWorkflow(t *testing.T) {
 		t.Fatal("resume duplicated failed runs")
 	}
 }
+
+func TestMockOpenCodeWorkflow(t *testing.T) {
+	for _, command := range []string{"go", "sqlite3", "sh"} {
+		if _, err := exec.LookPath(command); err != nil {
+			t.Fatalf("integration prerequisite %s: %v", command, err)
+		}
+	}
+	source, err := filepath.Abs(filepath.Join("..", ".."))
+	if err != nil {
+		t.Fatal(err)
+	}
+	root := filepath.Join(t.TempDir(), "opencode checkout")
+	for _, path := range []string{"configs/mock-opencode.yaml", "testdata/mock-opencode.sh", "datasets/agent/A001.yaml", "datasets/coding/C001.yaml", "datasets/reasoning/R001.yaml"} {
+		data, err := os.ReadFile(filepath.Join(source, path))
+		if err != nil {
+			t.Fatal(err)
+		}
+		target := filepath.Join(root, path)
+		if err := os.MkdirAll(filepath.Dir(target), 0700); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(target, data, 0700); err != nil {
+			t.Fatal(err)
+		}
+	}
+	binary := filepath.Join(root, "tpb")
+	if out, err := exec.Command("go", "build", "-o", binary, ".").CombinedOutput(); err != nil {
+		t.Fatalf("build CLI: %v\n%s", err, out)
+	}
+	cmd := exec.Command(binary, "benchmark", "run", "--config", "configs/mock-opencode.yaml", "--data", "datasets")
+	cmd.Dir = root
+	if out, err := cmd.CombinedOutput(); err != nil {
+		t.Fatalf("opencode mock run: %v\n%s", err, out)
+	}
+	records, err := storage.ReadJSONL(filepath.Join(root, ".tpb/mock-opencode/raw/exp-mock-opencode.jsonl"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(records) != 6 {
+		t.Fatalf("opencode mock records = %d, want 6", len(records))
+	}
+	for _, record := range records {
+		if record.Provider != "opencode" || !record.Success || record.Score == nil || *record.Score != 100 || record.Error != nil {
+			t.Fatalf("unexpected opencode mock record: %+v", record)
+		}
+	}
+}

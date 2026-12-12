@@ -37,6 +37,7 @@ type Config struct {
 type Plan struct {
 	ID          string            `yaml:"id"`
 	Name        string            `yaml:"name"`
+	Provider    string            `yaml:"provider,omitempty"`
 	Command     string            `yaml:"command"`
 	Model       string            `yaml:"model"`
 	APIKeyEnv   string            `yaml:"api_key_env"`
@@ -69,6 +70,9 @@ func Load(path string) (Config, error) {
 	if c.Provider == "" {
 		c.Provider = "omp-agent"
 	}
+	if !isSupportedProvider(c.Provider) {
+		return c, fmt.Errorf("unsupported provider %q (supported: omp-agent, opencode)", c.Provider)
+	}
 	if c.Concurrency < 1 {
 		c.Concurrency = 1
 	}
@@ -86,8 +90,19 @@ func Load(path string) (Config, error) {
 		}
 	}
 	for i := range c.Plans {
+		planProvider := c.Plans[i].Provider
+		if planProvider == "" {
+			planProvider = c.Provider
+		}
+		if !isSupportedProvider(planProvider) {
+			return c, fmt.Errorf("plan %s: unsupported provider %q (supported: omp-agent, opencode)", c.Plans[i].ID, planProvider)
+		}
 		if c.Plans[i].Command == "" {
-			c.Plans[i].Command = "omp"
+			if planProvider == "opencode" {
+				c.Plans[i].Command = "opencode"
+			} else {
+				c.Plans[i].Command = "omp"
+			}
 		}
 		// Resolve explicit paths before the adapter changes into its run workspace.
 		// Bare executable names remain PATH lookups.
@@ -99,4 +114,8 @@ func Load(path string) (Config, error) {
 		}
 	}
 	return c, nil
+}
+
+func isSupportedProvider(p string) bool {
+	return p == "omp-agent" || p == "opencode"
 }

@@ -1,0 +1,22 @@
+experiment_id: exp-mock-opencode
+experiment_name: OpenCode Mock integration
+plans:
+  - id: A
+    name: OpenCode Mock A
+    command: ./testdata/mock-opencode.sh
+  - id: B
+    name: OpenCode Mock B
+    command: ./testdata/mock-opencode.sh
+provider: opencode
+execution_order: A_then_B
+timeout: 30s
+concurrency: 1
+repetitions: 1
+cooldown: 0s
+workspace_root: .tpb/mock-opencode/workspaces
+output_dir: reports
+raw_dir: .tpb/mock-opencode/raw
+storage_path: .tpb/mock-opencode/runs.sqlite
+allow_host_execution: false
+task_selection:
+  categories: [reasoning, coding, agent]

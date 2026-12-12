@@ -54,3 +54,7 @@ A fresh `exp-mock` produces six records, each scoring 100. Its workspaces, SQLit
 Use [the dedicated workflow](deepseek-flash-comparison.md) with `datasets/deepseek-flash-v1/` and `configs/deepseek-flash-{smoke,ab,ba}.yaml`. Smoke makes 8 calls; AB/BA make 96 each. The same no-tools/high-thinking wrapper is used. The JSON adapter inherits HOME, retains separate working directories, scores final assistant text and persists raw stdout/stderr plus exit/timeout evidence. Smoke now uses `ds-flash-v1-smoke-json`; previous failed records remain intact. Rebuild existing CLI binaries before running.
 
 For the separate fixed-`max` experiment, see [DeepSeek Flash v2](deepseek-flash-v2.md). Use `--data datasets/deepseek-flash-v2` and a track-specific config. Agent command execution requires the local `tpb-agent-v2:1` Docker image; it never falls back to running model commands on the host.
+
+## OpenCode harness
+
+To run paired comparisons with the local `opencode` CLI (`provider: opencode`), see [OpenCode Harness guide](opencode-harness.md) and `configs/opencode-example.yaml` / `configs/mock-opencode.yaml`.

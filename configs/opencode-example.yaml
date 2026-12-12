@@ -1,0 +1,37 @@
+experiment_id: exp-opencode-example
+experiment_name: OpenCode Harness baseline comparison
+description: Compare two OpenCode plans or routes against the same deterministic tasks.
+plans:
+  - id: A
+    name: Plan A
+    command: opencode
+    model: ""
+    environment: {}
+  - id: B
+    name: Plan B
+    command: opencode
+    model: ""
+    environment: {}
+provider: opencode
+model: ""
+model_version: ""
+parameters:
+  temperature: null
+  top_p: null
+  max_output_tokens: null
+  reasoning_effort: ""
+timeout: 5m
+concurrency: 1
+repetitions: 1
+execution_order: A_then_B
+cooldown: 0s
+budget_limit: 0
+workspace_root: .tpb/opencode/workspaces
+output_dir: .tpb/opencode/runs
+raw_dir: .tpb/opencode/raw
+storage_path: .tpb/opencode/tokenplanbench.sqlite
+allow_host_execution: false
+
+task_selection:
+  categories: [reasoning, coding, agent]
+  task_ids: []

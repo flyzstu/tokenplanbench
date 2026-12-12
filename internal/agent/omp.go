@@ -14,6 +14,7 @@ import (
 )
 
 type Request struct {
+	Provider           string
 	Command            string
 	Prompt             string
 	Workspace          string
@@ -47,11 +48,10 @@ func Run(ctx context.Context, r Request) Result {
 	if err := os.MkdirAll(absWorkspace, 0700); err != nil {
 		return Result{ExitCode: -1, Duration: time.Since(start), Error: err}
 	}
-	args := []string{"--print", "--no-session", "--mode", "json", "--cwd", absWorkspace}
-	if r.Model != "" {
-		args = append(args, "--model", r.Model)
+	args, err := buildArgs(r, absWorkspace)
+	if err != nil {
+		return Result{ExitCode: -1, Duration: time.Since(start), Error: err}
 	}
-	args = append(args, r.Prompt)
 	cmd := exec.CommandContext(ctx, r.Command, args...)
 	// Give sandbox wrappers time to stop children and remove their temporary volumes.
 	cmd.Cancel = func() error { return cmd.Process.Signal(os.Interrupt) }
@@ -74,9 +74,35 @@ func Run(ctx context.Context, r Request) Result {
 	} else if err != nil {
 		res.Error = err
 	} else {
-		res.Output, res.Error = finalText(stdout.Bytes())
+		res.Output, res.Error = parseOutput(r.Provider, stdout.Bytes())
 	}
 	return res
+}
+
+func buildArgs(r Request, absWorkspace string) ([]string, error) {
+	switch r.Provider {
+	case "", "omp-agent":
+		args := []string{"--print", "--no-session", "--mode", "json", "--cwd", absWorkspace}
+		if r.Model != "" {
+			args = append(args, "--model", r.Model)
+		}
+		return append(args, r.Prompt), nil
+	case "opencode":
+		return openCodeArgs(r), nil
+	default:
+		return nil, fmt.Errorf("unsupported agent provider %q", r.Provider)
+	}
+}
+
+func parseOutput(provider string, raw []byte) (string, error) {
+	switch provider {
+	case "", "omp-agent":
+		return finalText(raw)
+	case "opencode":
+		return openCodeFinalText(raw)
+	default:
+		return "", fmt.Errorf("unsupported agent provider %q", provider)
+	}
 }
 
 // finalText accepts only a completed final assistant message, never deltas or logs.

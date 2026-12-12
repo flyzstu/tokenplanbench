@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-TokenPlanBench is a Go CLI for comparing exactly two Token Plans against the same selected tasks and model settings. Current execution supports **OMP Agent only**; results include raw JSONL, a SQLite resume index, CSV exports, and standalone HTML reports.
+TokenPlanBench is a Go CLI for comparing exactly two Token Plans against the same selected tasks and model settings. Current execution supports **OMP Agent (`omp-agent`)** and **OpenCode (`opencode`)** harnesses; results include raw JSONL, a SQLite resume index, CSV exports, and standalone HTML reports.
 
 - A score difference does not prove plan-based model degradation. Model/version, routing, prompts, reasoning settings, quota, rate limits, and service quality are separate factors.
 - Direct API providers, other agent adapters, Kubernetes task execution, multi-agent orchestration, LLM judges, weighted scores, and bootstrap confidence intervals are not implemented. The Docker command sandbox is specific to the DeepSeek v2 Agent track.
@@ -68,7 +68,7 @@ python3 scripts/analyze.py .tpb/raw/exp-omp-example.jsonl
 | --- | --- |
 | `cmd/tpb/main.go` | CLI dispatch and flags |
 | `internal/config/config.go`, `internal/dataset/dataset.go` | Experiment/task schemas, defaults, loading and selection |
-| `internal/runner/runner.go`, `internal/agent/omp.go` | Scheduling/resume, OMP arguments, workspace and subprocess handling |
+| `internal/runner/runner.go`, `internal/agent/omp.go`, `internal/agent/opencode.go` | Scheduling/resume, OMP/OpenCode arguments, workspace and subprocess handling |
 | `internal/model/record.go`, `internal/storage/storage.go` | Nullable raw-record schema, JSONL persistence and SQLite index |
 | `internal/metrics/score.go`, `internal/metrics/aggregate.go`, `internal/report/report.go` | Deterministic checks, summaries/CSV, embedded HTML template |
 | `configs/example.yaml`, `configs/mock.yaml`, `testdata/mock-omp.sh` | Real/mock experiment inputs and deterministic fixture command |

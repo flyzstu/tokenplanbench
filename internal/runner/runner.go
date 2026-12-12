@@ -40,12 +40,13 @@ func Run(ctx context.Context, c config.Config, tasks []dataset.Task) error {
 				if e := os.MkdirAll(ws, 0700); e != nil {
 					return e
 				}
+				provider := first(p.Provider, c.Provider)
 				child, cancel := context.WithTimeout(ctx, c.Timeout)
-				res := agent.Run(child, agent.Request{Command: p.Command, Prompt: t.Prompt, Workspace: ws, Model: first(p.Model, c.Model), Environment: p.Environment, Timeout: c.Timeout, AllowHostExecution: c.AllowHostExecution})
+				res := agent.Run(child, agent.Request{Provider: provider, Command: p.Command, Prompt: t.Prompt, Workspace: ws, Model: first(p.Model, c.Model), Environment: p.Environment, Timeout: c.Timeout, AllowHostExecution: c.AllowHostExecution})
 				cancel()
 				score, ok := metrics.Score(t, res.Output, ws)
 				fin := time.Now()
-				r := Record{ExperimentID: c.ExperimentID, RunID: runID, Plan: p.ID, Provider: c.Provider, Model: first(p.Model, c.Model), TaskID: t.ID, Category: t.Category, Success: ok && res.Error == nil, Score: &score, LatencyMS: res.Duration.Milliseconds(), Output: res.Output, Workspace: ws, StartedAt: start, FinishedAt: fin}
+				r := Record{ExperimentID: c.ExperimentID, RunID: runID, Plan: p.ID, Provider: provider, Model: first(p.Model, c.Model), TaskID: t.ID, Category: t.Category, Success: ok && res.Error == nil, Score: &score, LatencyMS: res.Duration.Milliseconds(), Output: res.Output, Workspace: ws, StartedAt: start, FinishedAt: fin}
 				r.RawStdout, r.Stderr, r.ExitCode, r.TimedOut = res.RawStdout, res.Stderr, &res.ExitCode, res.TimedOut
 				if res.Error != nil {
 					s := res.Error.Error()

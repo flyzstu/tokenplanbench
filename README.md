@@ -1,6 +1,6 @@
 # TokenPlanBench
 
-TokenPlanBench (TPB) compares the same model and task set under two token plans. Version 1 supports the local OMP Agent CLI and keeps raw execution records so plan effects are not confused with model or prompt differences.
+TokenPlanBench (TPB) compares the same model and task set under two token plans. It supports the local OMP Agent CLI (`provider: omp-agent`) and the OpenCode CLI harness (`provider: opencode`), keeping raw execution records so plan effects are not confused with model or prompt differences.
 
 ## Current scope
 
@@ -13,14 +13,14 @@ Not implemented in v1: OpenAI-compatible API provider, Anthropic/Gemini/Mistral 
 - Go 1.22+ (compile and tests)
 - Python 3 (analysis and CLI integration tests)
 - `sqlite3` command
-- OMP CLI (`omp`) for live runs
+- OMP CLI (`omp`) or OpenCode CLI (`opencode`) for live runs
 - Docker for the optional build image or the DeepSeek v2 Agent track; v2 wrappers also require Node 24.
 
 Dependency checksums are committed in `go.sum`. Use `go mod download` to bootstrap a fresh checkout.
 
 ## Configure two plans
 
-Edit `configs/example.yaml`. Each plan has an independent `id`, `name`, `command`, `model`, and environment map. Keep API keys in the environment or a secret manager; do not put them in YAML or prompts. `allow_host_execution` is false by default and should remain false for agent tasks.
+Edit `configs/example.yaml` (OMP) or `configs/opencode-example.yaml` (OpenCode). Each plan has an independent `id`, `name`, optional `provider` override (`omp-agent` or `opencode`), `command`, `model`, and environment map. Keep API keys in the environment or a secret manager; do not put them in YAML or prompts. `allow_host_execution` is false by default and should remain false for agent tasks.
 
 ## First benchmark
 
@@ -51,6 +51,10 @@ A fresh experiment produces six successful records (three tasks per plan). Re-ru
 The versioned 16-task suite and smoke/AB/BA configs compare `commandcode/deepseek/deepseek-v4.1-flash` against `nanorouter/deepseek-v4-1-flash-1017` through the same no-tools OMP wrapper. See [the comparison workflow](docs/deepseek-flash-comparison.md) for controls, commands, authentication caveats and scoring limitations. Model identifiers are user-supplied; no live provider call was made while preparing these inputs.
 
 The [v2 workflow](docs/deepseek-flash-v2.md) requests `max` on both routes and separates 24 no-tool tasks from eight Docker-constrained Agent command tasks. Each track has its own smoke, AB, and BA configs. Run the local preflight before submitting model prompts.
+
+## OpenCode harness
+
+TokenPlanBench also supports the local OpenCode CLI (`provider: opencode`). See [the OpenCode harness guide](docs/opencode-harness.md) for binary installation, `configs/opencode-example.yaml`, offline mock verification (`configs/mock-opencode.yaml`), and local run instructions.
 
 ## Testing
 
