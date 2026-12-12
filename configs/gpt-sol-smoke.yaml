@@ -1,0 +1,28 @@
+# Run from the repository root with --data datasets/deepseek-flash-v2.
+# Same model ID exposed by two OMP providers; plan-level model strings pick the route.
+# --tools read keeps OMP in its tool-aware config path: the --no-tools path resolves
+# `nanorouter/gpt-6.1-sol` as missing. The only tool offered is a read-only file read.
+experiment_id: gpt61-sol-route-smoke-max
+experiment_name: GPT-6.1 Sol route smoke
+description: Identical tasks, harness and thinking level; only the OMP provider behind gpt-6.1-sol differs.
+plans:
+  - id: timicc
+    name: timicc gpt-6.1-sol
+    command: ./scripts/omp-compare-readonly.sh
+    model: timicc/gpt-6.1-sol
+  - id: nano
+    name: nanorouter gpt-6.1-sol
+    command: ./scripts/omp-compare-readonly.sh
+    model: nanorouter/gpt-6.1-sol
+provider: omp-agent
+timeout: 180s
+concurrency: 1
+repetitions: 1
+execution_order: A_then_B
+cooldown: 2s
+workspace_root: .tpb/gpt-sol/workspaces
+raw_dir: .tpb/gpt-sol/raw
+storage_path: .tpb/gpt-sol/runs.sqlite
+allow_host_execution: false
+task_selection:
+  task_ids: ["V2-R01","V2-C01","V2-D01","V2-I01"]

@@ -52,6 +52,10 @@ The versioned 16-task suite and smoke/AB/BA configs compare `commandcode/deepsee
 
 The [v2 workflow](docs/deepseek-flash-v2.md) requests `max` on both routes and separates 24 no-tool tasks from eight Docker-constrained Agent command tasks. Each track has its own smoke, AB, and BA configs. Run the local preflight before submitting model prompts.
 
+## Same model, two providers
+
+`configs/gpt-sol-smoke.yaml` and `configs/gpt-sol-full.yaml` route the same wire model ID `gpt-6.1-sol` through `timicc` and `nanorouter` under one harness at `--thinking=max`. See [the provider comparison](docs/gpt-sol-route-comparison.md) for why OMP needs `--tools read` here, why the thinking level dominates the default-`high` results, and how to read them without over-claiming.
+
 ## OpenCode harness
 
 TokenPlanBench also supports the local OpenCode CLI (`provider: opencode`). See [the OpenCode harness guide](docs/opencode-harness.md) for binary installation, `configs/opencode-example.yaml`, offline mock verification (`configs/mock-opencode.yaml`), and local run instructions.

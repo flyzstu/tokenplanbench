@@ -1,0 +1,27 @@
+# Run from the repository root with --data datasets/deepseek-flash-v2.
+# Same model ID exposed by two OMP providers; plan-level model strings pick the route.
+# 24 no-tool v2 tasks, two interleaved rounds (A,B,A,B) to separate route from drift.
+experiment_id: gpt61-sol-route-max
+experiment_name: GPT-6.1 Sol route comparison
+description: timicc vs nanorouter for the same gpt-6.1-sol wire model; identical harness, thinking level and read-only tool set.
+plans:
+  - id: timicc
+    name: timicc gpt-6.1-sol
+    command: ./scripts/omp-compare-readonly.sh
+    model: timicc/gpt-6.1-sol
+  - id: nano
+    name: nanorouter gpt-6.1-sol
+    command: ./scripts/omp-compare-readonly.sh
+    model: nanorouter/gpt-6.1-sol
+provider: omp-agent
+timeout: 180s
+concurrency: 1
+repetitions: 2
+execution_order: A_then_B
+cooldown: 1s
+workspace_root: .tpb/gpt-sol/workspaces
+raw_dir: .tpb/gpt-sol/raw
+storage_path: .tpb/gpt-sol/runs.sqlite
+allow_host_execution: false
+task_selection:
+  categories: ["v2_reasoning","v2_code","v2_data","v2_instruction"]
